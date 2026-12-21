@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRT Cinema Donduseni</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎬 CRT Cinema Donduseni</h1>
+            <button id="adminBtn" class="nav-btn">Admin</button>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <!-- Movies Section -->
+        <section id="moviesSection" class="section">
+            <div class="container">
+                <h2 class="section-title">Filme Disponibile</h2>
+                <div id="moviesGrid" class="movies-grid"></div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="bookingSection" class="section hidden">
+            <div class="container">
+                <button id="backBtn" class="back-btn">← Înapoi la filme</button>
+                <div id="movieDetails"></div>
+                <div class="booking-form">
+                    <h3>Rezervă Bilet</h3>
+                    <form id="bookingForm">
+                        <input type="hidden" id="movieId">
+                        <div class="form-group">
+                            <label>Nume</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Prenume</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vârsta</label>
+                            <input type="number" id="age" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Rezervă Bilet</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Code Section -->
+        <section id="qrSection" class="section hidden">
+            <div class="container">
+                <h2 class="section-title">Biletul Tău</h2>
+                <div class="qr-container">
+                    <div id="qrCode"></div>
+                    <p id="bookingMessage"></p>
+                    <button id="newBookingBtn" class="btn btn-secondary">Rezervă Alt Bilet</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Section -->
+        <section id="adminLoginSection" class="section hidden">
+            <div class="container">
+                <div class="login-container">
+                    <h2>Admin Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Utilizator</label>
+                            <input type="text" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Parolă</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <button type="button" id="cancelLoginBtn" class="btn btn-secondary">Anulează</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="adminDashboardSection" class="section hidden">
+            <div class="container">
+                <div class="admin-header">
+                    <h2>Admin Dashboard</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+                
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="movies">Filme</button>
+                    <button class="tab-btn" data-tab="bookings">Rezervări</button>
+                    <button class="tab-btn" data-tab="scanner">Scanare Bilete</button>
+                </div>
+
+                <!-- Movies Tab -->
+                <div id="moviesTab" class="tab-content active">
+                    <button id="addMovieBtn" class="btn btn-primary">Adaugă Film</button>
+                    <div id="adminMoviesGrid" class="movies-grid"></div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookingsTab" class="tab-content hidden">
+                    <div id="bookingsList"></div>
+                </div>
+
+                <!-- Scanner Tab -->
+                <div id="scannerTab" class="tab-content hidden">
+                    <div class="scanner-container">
+                        <h3>Scanare Bilet</h3>
+                        <div class="scanner-mode-toggle">
+                            <button id="cameraScanBtn" class="btn btn-primary active">📷 Camera</button>
+                            <button id="manualScanBtn" class="btn btn-secondary">⌨️ Manual</button>
+                        </div>
+                        
+                        <div id="cameraScanner" class="scanner-view">
+                            <div id="reader"></div>
+                            <button id="stopCameraBtn" class="btn btn-secondary" style="margin-top: 1rem;">Oprește Camera</button>
+                        </div>
+                        
+                        <div id="manualScanner" class="scanner-view hidden">
+                            <div class="form-group">
+                                <label>Introdu Codul QR</label>
+                                <input type="text" id="scanInput" placeholder="Cod QR">
+                            </div>
+                            <button id="scanBtn" class="btn btn-primary">Scanează</button>
+                        </div>
+                        
+                        <div id="scanResult"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add/Edit Movie Modal -->
+        <div id="movieModal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="modalTitle">Adaugă Film</h3>
+                <form id="movieForm">
+                    <input type="hidden" id="editMovieId">
+                    <div class="form-group">
+                        <label>Titlu</label>
+                        <input type="text" id="movieTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descriere</label>
+                        <textarea id="movieDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Poster</label>
+                        <input type="file" id="moviePoster" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Locuri Disponibile</label>
+                        <input type="number" id="movieSeats" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Vârsta Minimă</label>
+                        <input type="number" id="movieMinAge" required min="0">
+                    </div>
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">Salvează</button>
+                        <button type="button" id="cancelMovieBtn" class="btn btn-secondary">Anulează</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
