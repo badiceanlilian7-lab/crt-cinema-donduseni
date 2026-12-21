@@ -270,6 +270,18 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
+// Reset admin user (for debugging)
+app.post('/api/reset-admin', async (req, res) => {
+  try {
+    const adminPassword = bcrypt.hashSync('292009', 10);
+    await pool.query('DELETE FROM users WHERE username = $1', ['Lilian']);
+    await pool.query('INSERT INTO users (username, password) VALUES ($1, $2)', ['Lilian', adminPassword]);
+    res.json({ message: 'Admin user reset successfully' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
