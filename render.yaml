@@ -3,7 +3,7 @@ services:
     name: crt-cinema-donduseni
     env: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: npm start
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -13,6 +13,8 @@ services:
         generateValue: true
       - key: PORT
         value: 10000
+      - key: NODE_ENV
+        value: production
 
 databases:
   - name: cinema-db
